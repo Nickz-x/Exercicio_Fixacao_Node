@@ -1,0 +1,51 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API de Livros do Nicolas",
+    "description": "Documentação da API para o exercício de fixação de Node.js",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor Local"
+    }
+  ],
+  "paths": {
+    "/books": {
+      "get": {
+        "summary": "Listar todos os livros",
+        "description": "Retorna a lista completa de livros cadastrados no arquivo JSON.",
+        "responses": {
+          "200": {
+            "description": "Lista de livros retornada com sucesso."
+          }
+        }
+      },
+      "post": {
+        "summary": "Cadastrar um novo livro",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Livro de Node.js"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Livro criado com sucesso."
+          }
+        }
+      }
+    }
+  }
+}
